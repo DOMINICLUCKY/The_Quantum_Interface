@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: #061016;
+  --background-soft: #0c1720;
+  --foreground: #edf6ff;
+  --muted: #8ba3b7;
+  --panel: rgba(9, 16, 23, 0.72);
+  --panel-border: rgba(145, 191, 255, 0.15);
+  --accent: #68f0ff;
+  --accent-strong: #a7ff6f;
+  --accent-warm: #d4b06a;
+}
+
+html[data-realm='digital'] {
+  --background: #04070d;
+  --background-soft: #08131d;
+  --foreground: #eefcff;
+  --muted: #88a8b8;
+  --panel: rgba(5, 11, 18, 0.82);
+  --panel-border: rgba(104, 240, 255, 0.18);
+  --accent: #57f5ff;
+  --accent-strong: #a7ff6f;
+  --accent-warm: #c8ff48;
+}
+
+html[data-realm='earth'] {
+  --background: #020b09;
+  --background-soft: #061411;
+  --foreground: #f0fff6;
+  --muted: #98b8ac;
+  --panel: rgba(4, 15, 13, 0.82);
+  --panel-border: rgba(6, 95, 70, 0.32);
+  --accent: #34d399;
+  --accent-strong: #86efac;
+  --accent-warm: #5eead4;
+  color-scheme: dark;
+}
+
+html[data-realm='cosmic'] {
+  --background: #040616;
+  --background-soft: #0a1230;
+  --foreground: #f6f2ff;
+  --muted: #9da8d0;
+  --panel: rgba(8, 12, 30, 0.7);
+  --panel-border: rgba(157, 168, 208, 0.2);
+  --accent: #8db2ff;
+  --accent-strong: #ff8be7;
+  --accent-warm: #ffd36a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(104, 240, 255, 0.12), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(167, 255, 111, 0.1), transparent 28%),
+    linear-gradient(135deg, var(--background), var(--background-soft));
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background 400ms ease, color 400ms ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
+  color: #fff;
+}
+
+.realm-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.realm-shell::before,
+.realm-shell::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(20px);
+  opacity: 0.6;
+  transition: transform 500ms ease, opacity 500ms ease, background 500ms ease;
+}
+
+html[data-realm='digital'] .realm-shell::before {
+  width: 22rem;
+  height: 22rem;
+  left: -7rem;
+  top: -6rem;
+  background: rgba(87, 245, 255, 0.16);
+}
+
+html[data-realm='digital'] .realm-shell::after {
+  width: 18rem;
+  height: 18rem;
+  right: -4rem;
+  bottom: 6rem;
+  background: rgba(167, 255, 111, 0.14);
+}
+
+html[data-realm='earth'] .realm-shell::before {
+  width: 26rem;
+  height: 26rem;
+  left: -8rem;
+  top: 10%;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+html[data-realm='earth'] .realm-shell::after {
+  width: 18rem;
+  height: 18rem;
+  right: 8rem;
+  bottom: -4rem;
+  background: rgba(52, 211, 153, 0.12);
+}
+
+html[data-realm='cosmic'] .realm-shell::before {
+  width: 30rem;
+  height: 30rem;
+  left: -9rem;
+  top: -8rem;
+  background: rgba(141, 178, 255, 0.14);
+}
+
+html[data-realm='cosmic'] .realm-shell::after {
+  width: 24rem;
+  height: 24rem;
+  right: -5rem;
+  bottom: 4rem;
+  background: rgba(255, 139, 231, 0.12);
+}
+
+.starfield {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0.85) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+  background-size: 140px 140px, 220px 220px;
+  background-position: 0 0, 40px 60px;
+  mask-image: linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+}
