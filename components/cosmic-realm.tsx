@@ -88,7 +88,7 @@ function Starfield() {
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" array={positions} count={positions.length / 3} itemSize={3} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial color="#9dd7ff" size={0.09} sizeAttenuation transparent opacity={0.92} depthWrite={false} />
     </points>

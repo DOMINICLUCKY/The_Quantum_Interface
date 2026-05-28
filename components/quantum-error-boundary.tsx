@@ -2,17 +2,27 @@
 
 import React from 'react';
 
-export class QuantumErrorBoundary extends React.Component {
-  constructor(props) {
+type QuantumErrorBoundaryProps = {
+  children?: React.ReactNode;
+  fallback?: React.ReactNode | (() => React.ReactNode);
+  onError?: (error: unknown, info: React.ErrorInfo) => void;
+};
+
+type QuantumErrorBoundaryState = {
+  hasError: boolean;
+};
+
+export class QuantumErrorBoundary extends React.Component<QuantumErrorBoundaryProps, QuantumErrorBoundaryState> {
+  constructor(props: QuantumErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError() {
+  static getDerivedStateFromError(): QuantumErrorBoundaryState {
     return { hasError: true };
   }
 
-  componentDidCatch(error, info) {
+  componentDidCatch(error: unknown, info: React.ErrorInfo) {
     if (typeof console !== 'undefined' && console.error) {
       console.error('QuantumErrorBoundary caught an error:', error, info);
     }
